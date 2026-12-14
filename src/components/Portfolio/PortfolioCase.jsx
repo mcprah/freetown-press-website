@@ -49,30 +49,40 @@ export default function PortfolioCase() {
           {backLabel}
         </Link>
 
-        <div className="cs-header">
-          <div className="cs-tags">
-            {project.tags.map((t) => <span key={t}>{t}</span>)}
+        <div className={`cs-intro${(project.challenge || project.solution) ? ' cs-intro--split' : ''}`}>
+          <div className="cs-header">
+            <div className="cs-tags">
+              {project.tags.map((t) => <span key={t}>{t}</span>)}
+            </div>
+            <h1 className="cs-title">{project.title}</h1>
+            {project.desc && <p className="cs-desc">{project.desc}</p>}
           </div>
-          <h1 className="cs-title">{project.title}</h1>
-          {project.desc && <p className="cs-desc">{project.desc}</p>}
+
+          {(project.challenge || project.solution) && (
+            <div className="cs-details">
+            {project.challenge && (
+              <div className="cs-section">
+                <span className="cs-label">The Challenge</span>
+                <p>{project.challenge}</p>
+              </div>
+            )}
+
+            {project.solution && (
+              <div className="cs-section">
+                <span className="cs-label">The Solution</span>
+                {project.solution.split('\n\n').map((para, i) => <p key={i}>{para}</p>)}
+              </div>
+            )}
+            </div>
+          )}
         </div>
 
-        {project.challenge && (
-          <div className="cs-section">
-            <span className="cs-label">The Challenge</span>
-            <p>{project.challenge}</p>
-          </div>
-        )}
-
-        {project.solution && (
-          <div className="cs-section">
-            <span className="cs-label">The Solution</span>
-            {project.solution.split('\n\n').map((para, i) => <p key={i}>{para}</p>)}
-          </div>
-        )}
-
         {project.gallery?.length > 0 && (
-          <div className="cs-gallery">
+          <div className={[
+            'cs-gallery',
+            project.gallery.length >= 3 && 'cs-gallery--wide',
+            project.gallery.length >= 4 && 'cs-gallery--dense',
+          ].filter(Boolean).join(' ')}>
             <span className="cs-label">The Work</span>
             <div className="cs-gallery-grid">
               {project.gallery.map((src, i) => (

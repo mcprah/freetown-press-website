@@ -152,6 +152,8 @@
   margin-bottom:14px;
 }
 
+.cs-section p + p{margin-top:14px}
+
 .cs-section p{
   font-size:0.95rem;
   color:var(--muted);
@@ -180,6 +182,33 @@
 .cs-gallery-img:hover{
   transform:scale(1.03);
   box-shadow:0 8px 24px rgba(0,0,0,0.12);
+}
+
+/* a lone photo gets more than half a row */
+.cs-gallery-img:only-child{grid-column:1/-1;max-width:560px}
+
+/* Larger screens: the text spans the same width as the gallery.
+   Title and description on the left, challenge and solution on the right. */
+@media(min-width:900px){
+  .cs-body{max-width:1140px}
+  .cs-intro{max-width:780px}
+  .cs-intro--split{
+    max-width:none;
+    display:grid;
+    grid-template-columns:minmax(0,5fr) minmax(0,6fr);
+    gap:64px;
+    margin-bottom:56px;
+  }
+  .cs-intro--split .cs-header{margin-bottom:0}
+  .cs-intro--split .cs-section:last-child{margin-bottom:0}
+  .cs-details{padding-top:36px}
+  .cs-gallery:not(.cs-gallery--wide) .cs-gallery-grid{max-width:780px}
+  .cs-gallery--wide .cs-gallery-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+
+@media(min-width:1440px){
+  .cs-body{max-width:1368px}
+  .cs-gallery--dense .cs-gallery-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
 
 /* ── CTA ── */
