@@ -24,7 +24,7 @@ export default function PortfolioPage() {
 
         <div className="section-head">
           <span className="label">Our Work</span>
-          <h2>Selected Projects</h2>
+          <h1>Selected Projects</h1>
           <p>A glimpse into the brands and campaigns we've brought to life.</p>
         </div>
 

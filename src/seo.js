@@ -17,7 +17,7 @@ const corePages = {
     changefreq: 'monthly',
   },
   '/services': {
-    title: 'Branding, Printing, Training & Business Supplies | Freetown Press',
+    title: 'Branding, Printing, Training & Supplies | Freetown Press',
     description: 'Explore corporate branding, premium printing, merchandise, professional training, and business supply services from Freetown Press in Ghana.',
     image: DEFAULT_OG_IMAGE,
     imageAlt: 'Freetown Press branding, printing, training, and business supply services',
@@ -47,6 +47,12 @@ const absoluteUrl = (value) => {
   if (!value) return `${SITE_ORIGIN}${DEFAULT_OG_IMAGE}`
   if (/^https?:\/\//i.test(value)) return value
   return `${SITE_ORIGIN}${value.startsWith('/') ? value : `/${value}`}`
+}
+
+// keep titles within what search results show; drop the brand suffix if it won't fit
+const withBrand = (title) => {
+  const branded = `${title} | ${SITE_NAME}`
+  return branded.length <= 60 ? branded : title
 }
 
 const portfolioDescription = (project) => (
@@ -144,7 +150,7 @@ export function getSeoForPath(pathname) {
       const description = portfolioDescription(project)
       return {
         path,
-        title: `${project.title} | Freetown Press Portfolio`,
+        title: withBrand(project.title),
         description,
         canonical: `${SITE_ORIGIN}${path}`,
         type: 'website',
@@ -169,7 +175,7 @@ export function getSeoForPath(pathname) {
       const publishedTime = isoDate(post.date)
       return {
         path,
-        title: `${post.title} | Freetown Press`,
+        title: withBrand(post.title),
         description: post.desc,
         canonical: `${SITE_ORIGIN}${path}`,
         type: 'article',
