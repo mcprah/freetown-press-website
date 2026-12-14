@@ -23,8 +23,10 @@
   backface-visibility:hidden;
 }
 
-.t-logo{height:40px;width:auto;object-fit:contain;flex-shrink:0;filter:grayscale(100%) opacity(0.5);transition:filter 0.3s ease}
-.t-logo:hover{filter:grayscale(0%) opacity(1)}
+.t-logo{height:40px;width:auto;object-fit:contain;flex-shrink:0}
+
+/* round and crest logos need more height to stay legible */
+.t-logo--badge{height:60px}
 
 @keyframes marquee-slide{
   0%{transform:translate3d(0,0,0)}
@@ -33,5 +35,6 @@
 
 @media(max-width:768px){
   .t-logo{height:30px}
+  .t-logo--badge{height:46px}
   .marquee-set{animation-duration:50s}
 }

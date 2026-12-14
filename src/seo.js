@@ -1,7 +1,7 @@
 import blogContent from './data/blogContent'
 import { projects } from './components/Portfolio/Portfolio'
 
-export const SITE_ORIGIN = 'https://freetownpress.com'
+export const SITE_ORIGIN = 'https://www.thefreetownpress.com'
 export const SITE_NAME = 'Freetown Press'
 export const DEFAULT_OG_IMAGE = '/images/freetown-press-og.png'
 

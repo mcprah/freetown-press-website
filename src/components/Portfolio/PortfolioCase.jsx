@@ -1,6 +1,7 @@
-import { useEffect, useState, useCallback } from 'react'
+import { useEffect, useState } from 'react'
 import { useParams, useLocation, Link } from 'react-router-dom'
 import { projects } from './Portfolio'
+import Lightbox from './Lightbox'
 import './PortfolioCase.css'
 
 export default function PortfolioCase() {
@@ -16,23 +17,6 @@ export default function PortfolioCase() {
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }, [id])
-
-  const closeLightbox = useCallback(() => setLightbox(null), [])
-
-  useEffect(() => {
-    if (lightbox === null || !project) return
-    const onKey = (e) => {
-      if (e.key === 'Escape') closeLightbox()
-      if (e.key === 'ArrowRight') setLightbox((i) => (i + 1) % project.gallery.length)
-      if (e.key === 'ArrowLeft') setLightbox((i) => (i - 1 + project.gallery.length) % project.gallery.length)
-    }
-    document.body.style.overflow = 'hidden'
-    window.addEventListener('keydown', onKey)
-    return () => {
-      document.body.style.overflow = ''
-      window.removeEventListener('keydown', onKey)
-    }
-  }, [lightbox, project, closeLightbox])
 
   if (!project) {
     return (
@@ -108,36 +92,12 @@ export default function PortfolioCase() {
         )}
 
         {lightbox !== null && (
-          <div className="cs-lightbox" onClick={closeLightbox}>
-            <button className="cs-lb-close" onClick={closeLightbox} aria-label="Close">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
-            </button>
-            {project.gallery.length > 1 && (
-              <>
-                <button
-                  className="cs-lb-nav cs-lb-prev"
-                  aria-label="Previous"
-                  onClick={(e) => { e.stopPropagation(); setLightbox((lightbox - 1 + project.gallery.length) % project.gallery.length) }}
-                >
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M15 18l-6-6 6-6"/></svg>
-                </button>
-                <button
-                  className="cs-lb-nav cs-lb-next"
-                  aria-label="Next"
-                  onClick={(e) => { e.stopPropagation(); setLightbox((lightbox + 1) % project.gallery.length) }}
-                >
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M9 18l6-6-6-6"/></svg>
-                </button>
-              </>
-            )}
-            <img
-              src={project.gallery[lightbox]}
-              alt={`${project.title} – ${lightbox + 1}`}
-              className="cs-lb-img"
-              onClick={(e) => e.stopPropagation()}
-            />
-            <span className="cs-lb-counter">{lightbox + 1} / {project.gallery.length}</span>
-          </div>
+          <Lightbox
+            images={project.gallery.map((src, i) => ({ src, alt: `${project.title} – ${i + 1}` }))}
+            index={lightbox}
+            onChange={setLightbox}
+            onClose={() => setLightbox(null)}
+          />
         )}
 
         <div className="cs-cta">

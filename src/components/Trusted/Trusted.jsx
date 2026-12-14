@@ -12,7 +12,10 @@ const logos = [
   { src: '/images/Company Logos/NIB-logo.webp', alt: 'NIB' },
   { src: '/images/Company Logos/NISHMAN-logo.webp', alt: 'Nishman' },
   { src: '/images/Company Logos/royal-house-logo.webp', alt: 'Royal House' },
-  { src: '/images/Company Logos/royal-ladies-arise-and-shine-logo.webp', alt: 'Royal Ladies Arise and Shine' },
+  { src: '/images/Company Logos/royal-ladies-arise-and-shine-logo.webp', alt: 'Royal Ladies Arise and Shine', badge: true },
+  { src: '/images/Company Logos/AWLA-logo.jpeg', alt: 'African Women Lawyers Association', badge: true },
+  { src: '/images/Company Logos/CBG-logo.jpeg', alt: 'Consolidated Bank Ghana' },
+  { src: '/images/Company Logos/GBA-logo.jpeg', alt: 'Ghana Bar Association', badge: true },
 ]
 
 export default function Trusted() {
@@ -27,12 +30,12 @@ export default function Trusted() {
         <div className="marquee-track">
           <div className="marquee-set">
             {logos.map((logo, i) => (
-              <img className="t-logo" key={i} src={logo.src} alt={logo.alt} />
+              <img className={logo.badge ? 't-logo t-logo--badge' : 't-logo'} key={i} src={logo.src} alt={logo.alt} />
             ))}
           </div>
           <div className="marquee-set" aria-hidden="true">
             {logos.map((logo, i) => (
-              <img className="t-logo" key={`dup-${i}`} src={logo.src} alt={logo.alt} />
+              <img className={logo.badge ? 't-logo t-logo--badge' : 't-logo'} key={`dup-${i}`} src={logo.src} alt={logo.alt} />
             ))}
           </div>
         </div>
