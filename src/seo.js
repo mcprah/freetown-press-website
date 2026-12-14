@@ -1,7 +1,7 @@
 import blogContent from './data/blogContent'
 import { projects } from './components/Portfolio/Portfolio'
 
-export const SITE_ORIGIN = 'https://freetownpress.com'
+export const SITE_ORIGIN = 'https://www.thefreetownpress.com'
 export const SITE_NAME = 'Freetown Press'
 export const DEFAULT_OG_IMAGE = '/images/freetown-press-og.png'
 
@@ -17,7 +17,7 @@ const corePages = {
     changefreq: 'monthly',
   },
   '/services': {
-    title: 'Branding, Printing, Training & Business Supplies | Freetown Press',
+    title: 'Branding, Printing, Training & Supplies | Freetown Press',
     description: 'Explore corporate branding, premium printing, merchandise, professional training, and business supply services from Freetown Press in Ghana.',
     image: DEFAULT_OG_IMAGE,
     imageAlt: 'Freetown Press branding, printing, training, and business supply services',
@@ -49,6 +49,12 @@ const absoluteUrl = (value) => {
   return `${SITE_ORIGIN}${value.startsWith('/') ? value : `/${value}`}`
 }
 
+// keep titles within what search results show; drop the brand suffix if it won't fit
+const withBrand = (title) => {
+  const branded = `${title} | ${SITE_NAME}`
+  return branded.length <= 60 ? branded : title
+}
+
 const portfolioDescription = (project) => (
   project.desc
   || `Explore ${project.title}, a ${project.category.toLowerCase()} project by Freetown Press in Ghana.`
@@ -76,7 +82,7 @@ const organisationSchema = {
   name: SITE_NAME,
   url: SITE_ORIGIN,
   logo: `${SITE_ORIGIN}/images/Freetown-Logo-Ico-Text.webp`,
-  email: 'request@freetownpress.com',
+  email: 'request@thefreetownpress.com',
   telephone: '+233244069157',
   address: {
     '@type': 'PostalAddress',
@@ -144,7 +150,7 @@ export function getSeoForPath(pathname) {
       const description = portfolioDescription(project)
       return {
         path,
-        title: `${project.title} | Freetown Press Portfolio`,
+        title: withBrand(project.title),
         description,
         canonical: `${SITE_ORIGIN}${path}`,
         type: 'website',
@@ -169,7 +175,7 @@ export function getSeoForPath(pathname) {
       const publishedTime = isoDate(post.date)
       return {
         path,
-        title: `${post.title} | Freetown Press`,
+        title: withBrand(post.title),
         description: post.desc,
         canonical: `${SITE_ORIGIN}${path}`,
         type: 'article',

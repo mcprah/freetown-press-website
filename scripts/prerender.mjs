@@ -72,7 +72,7 @@ await writeFile(join(distDir, '404.html'), createDocument('/404'))
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${routeManifest.map((route) => `  <url>
-    <loc>https://freetownpress.com${route.path}</loc>
+    <loc>https://www.thefreetownpress.com${route.path}</loc>
     <lastmod>${route.lastmod}</lastmod>
     <changefreq>${route.changefreq}</changefreq>
     <priority>${route.priority.toFixed(1)}</priority>
